@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            background: #020617;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 25px;
+            border: 3px solid #1A2332;
+            border-radius: 12px;
+            background: #020617;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #E5E7EB;
+            text-align: center;
+        }
+
+        label {
+            font-size: 14px;
+            color: #ADAFB6;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input {
+            width: 93%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        input:hover {
+            transform: scale(1.05);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #00008B;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .link {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #63666F;
+            text-align: center;
+        }
+
+        .link a {
+            color: #e2d6d6;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                margin: 40px auto;
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            input,
+            button {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <form id="loginForm">
+            <label>Email</label>
+            <input type="email" id="loginEmail" placeholder="Enter email" required>
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required>
+            <button type="submit">Login</button>
+        </form>
+        <div class="link">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+
+    <script>
+        // Hardcoded allowed users
+        const allowedUsers = [
+            { email: "bipresh@gmail.com", password: "bipresh" },
+            { email: "musfiq@gmail.com", password: "musfiq" },
+            { email: "absar@gmail.com", password: "absar" }
+        ];
+
+        const loginForm = document.getElementById("loginForm");
+
+        loginForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            const user = allowedUsers.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                alert("Login successful!");
+                window.location.href = "https://mm01rahman.github.io/SmartLife/"; // redirect to server
+            } else {
+                alert("Invalid email or password!");
+            }
+        });
+    </script>
+</body>
+
+</html>
